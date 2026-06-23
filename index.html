@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante AshTasty</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <header>
+    <h1><i>Bienvenidos a la Pagina del Restaurante AshTasty!</i></h1> 
+    <br>
+    <h3><i>Ven a probar nuestros Platos de gran calidad culinaria,
+        platos realizados por chefs de gran experiencia, dedicacion y amor por el arte culinario !</i></h3>
+  </header>
+<br>
+<main>
+
+  <h2><b>Nuestro Menu</b></h2>
+
+ <button type="button" class="btn btn-outline-warning" onclick="filtrarCategoria('Todos')">Todos Nuestros Platos</button>
+ <button type="button" class="btn btn-outline-warning" onclick="filtrarCategoria('Entrada')">Nuestros Platos de Entradas</button>
+ <button type="button" class="btn btn-outline-warning" onclick="filtrarCategoria('Plato Fuerte')">Nuestros Platos Fuertes</button>
+ <button type="button" class="btn btn-outline-ligth" onclick="filtrarCategoria('Postre')">Nuestros Postres</button>
+   <div id="contenedor-menu"></div>
+<br>
+  <h2>Le gustaria Reservar?</h2>
+
+
+  <form id="form-reserva">
+
+    <label for="nombre">Nombre completo:</label>
+    <input type="text" id="nombre">
+    <div id="error-nombre" class="error-campo"></div>
+
+    <label for="correo">Correo electronico:</label>
+    <input type="email" id="correo">
+    <div id="error-correo" class="error-campo"></div>
+
+    <label for="fecha">Fecha:</label>
+    <input type="date" id="fecha">
+    <div id="error-fecha" class="error-campo"></div>
+
+    <label for="hora">Hora:</label>
+    <select id="hora">
+      <option value="">Nuestros Horarios</option>
+      <option>12:00</option>
+      <option>13:00</option>
+      <option>18:00</option>
+      <option>19:00</option>
+      <option>20:00</option>
+    </select>
+
+    <label for="personas">Cantidad de Personas:</label>
+    <input type="number" id="personas">
+    <div id="error-personas" class="error-campo"></div>
+
+    <label for="comentarios">Desea agregar algun comentario o informacion ?</label>
+    <textarea id="comentarios"></textarea>
+
+
+    <button type="submit" id="btn-enviar" enable>Registrar Reserva</button>
+    <div id="mensaje-form"></div>
+  </form>
+
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Reserva a nombre de:</th>
+        <th>Correo</th>
+        <th>Fecha de Reserva</th>
+        <th>Hora de Reserva</th>
+        <th>Personas a Asistir</th>
+      </tr>
+    </thead>
+    <tbody id="tbody-reservas"></tbody>
+  </table>
+
+  <section>
+    <h2>Resumen de Reservas</h2>
+    <div id="resumen" class="resumen-reservas"></div>
+  </section>
+
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
